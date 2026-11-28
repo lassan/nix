@@ -11,6 +11,10 @@ _: {
       # and ExtensionSettings never applies.
       EnterprisePoliciesEnabled = true;
 
+      # The self-updater rewrites the app bundle in place, and the next deploy
+      # reverts it to the nixpkgs version, leaving the profile one version ahead.
+      DisableAppUpdate = true;
+
       ExtensionSettings = let
         # `updates_disabled` pins whichever version first launch resolves from
         # the AMO slug.
