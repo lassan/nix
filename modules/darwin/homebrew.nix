@@ -16,6 +16,7 @@ in {
     taps = {
       "homebrew/homebrew-core" = inputs.homebrew-core;
       "homebrew/homebrew-cask" = inputs.homebrew-cask;
+      "stablyai/homebrew-orca" = inputs.homebrew-orca;
     };
 
     mutableTaps = false;
@@ -48,6 +49,7 @@ in {
       "raycast"
       "tailscale-app"
       "spotify"
+      "sonos"
 
       "slack"
       "discord"
@@ -83,6 +85,7 @@ in {
       "opensuperwhisper"
 
       "codex"
+      "stablyai/orca/orca"
       "chatgpt"
 
       "gitbutler"
