@@ -29,6 +29,13 @@
       };
     };
 
+    difftastic.enable = true;
+
+    mergiraf = {
+      enable = true;
+      enableGitIntegration = true;
+    };
+
     git = {
       enable = true;
       lfs.enable = true;
@@ -55,7 +62,13 @@
 
         log.date = "iso";
 
-        merge.conflictStyle = "zdiff3";
+        # delta stays the pager, so difftastic is wired as a difftool by hand;
+        # programs.difftastic.git asserts against delta even in difftool mode.
+        diff.tool = "difftastic";
+        difftool = {
+          prompt = false;
+          difftastic.cmd = "difft \"$LOCAL\" \"$REMOTE\"";
+        };
 
         alias = {
           br = "branch";
@@ -74,6 +87,7 @@
           cm = "commit -m";
           cne = "commit --amend --no-edit";
           pf = "push -f";
+          dft = "difftool";
         };
       };
     };
