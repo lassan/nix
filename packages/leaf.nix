@@ -8,22 +8,22 @@
   sources = {
     aarch64-darwin = {
       asset = "macos-arm64";
-      hash = "sha256-w1ow1CYAzJV0tEo57XH884L4UTv1jOts0RuZgLSfEww=";
+      hash = "sha256-bfffpwqXMVz/ArIMvsPt1PQOohiNAu4ClIISv/Uq4a8=";
     };
     aarch64-linux = {
       asset = "linux-arm64";
-      hash = "sha256-9l/iS1tav7g6affVSC98ov794gKIme8qEKd3Ma1uz4Q=";
+      hash = "sha256-8HqHvkxsy6vShkvGHB1yqiSdgyzxsqAb7ZgFKbGe8SU=";
     };
     x86_64-linux = {
       asset = "linux-x86_64";
-      hash = "sha256-BOlxZWLN+JziQBgeKH6Lee4KLAlrAhUdT2kkfYbT8YY=";
+      hash = "sha256-QDfL5pokggkhrVbyxDWVxSVj7Ff/zoDpuc9T0uLEDPc=";
     };
   };
   source = sources.${stdenvNoCC.hostPlatform.system};
 in
   stdenvNoCC.mkDerivation rec {
     pname = "leaf";
-    version = "1.29.1";
+    version = "1.29.3";
 
     src = fetchurl {
       url = "https://github.com/RivoLink/leaf/releases/download/${version}/leaf-${source.asset}";
