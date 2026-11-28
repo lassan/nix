@@ -6,8 +6,11 @@
     jq
     zoxide
     tldr
+    dust
+    abtop
 
     gh
+    git-absorb
     sprite
     just
     just-lsp
@@ -24,6 +27,8 @@
   ];
 
   programs = {
+    btop.enable = true;
+
     eza = {
       enable = true;
       git = true;
