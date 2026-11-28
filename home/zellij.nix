@@ -35,6 +35,23 @@
   scrollbackEditor = pkgs.writeShellScript "vim-scrollback" ''
     exec ${pkgs.vim}/bin/vim -R "$@"
   '';
+
+  # Run has no launch-or-focus, so a second press finds the pane spawned by the
+  # first (same command line, same tab) and closes both instead.
+  floatToggle = pkgs.writeShellScript "zellij-float-toggle" ''
+    ids=$(${lib.getExe config.programs.zellij.package} action list-panes -a -j | ${pkgs.jq}/bin/jq -r --argjson self "$ZELLIJ_PANE_ID" '
+      map(select(.is_plugin | not)) as $panes
+      | ($panes[] | select(.id == $self)) as $me
+      | $panes[]
+      | select(.id != $self and .tab_id == $me.tab_id and (.exited | not) and .terminal_command == $me.terminal_command)
+      | .id')
+    if [ -z "$ids" ]; then
+      exec "$@"
+    fi
+    for id in $ids; do
+      ${lib.getExe config.programs.zellij.package} action close-pane --pane-id "terminal_$id"
+    done
+  '';
 in {
   xdg.configFile = lib.mkIf useZjRadar {
     "zellij/plugins/zj_radar.wasm".source = "${inputs.zj-radar.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/zj_radar.wasm";
@@ -410,13 +427,13 @@ in {
               // opens on the repo you are looking at, which is what makes it
               // usable across git worktrees.
               //
-              // close_on_exit means `q` in gitui leaves nothing behind, so
-              // repeated presses can't stack up floating panes. The tradeoff:
+              // close_on_exit means `q` in gitui leaves nothing behind, and
+              // floatToggle makes a second press close it. The tradeoff:
               // outside a git repo gitui exits immediately with an error and
               // the pane just flashes. Reads as "nothing happened", which is
               // the honest outcome anyway.
               bind "Alt Shift g" {
-                  Run "gitui" {
+                  Run "${floatToggle}" "gitui" {
                       floating true
                       name "git"
                       close_on_exit true
@@ -428,7 +445,7 @@ in {
               }
               ${lib.optionalString config.workmux.enable ''
         bind "Alt Shift w" {
-            Run "workmux" "dashboard" {
+            Run "${floatToggle}" "workmux" "dashboard" {
                 floating true
                 name "workmux"
                 close_on_exit true
