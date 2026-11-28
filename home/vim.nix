@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }: {
@@ -7,6 +8,7 @@
 
   programs.vim = {
     enable = true;
+    packageConfigurable = inputs.nixpkgs-vim.legacyPackages.${pkgs.stdenv.hostPlatform.system}.vim-full;
 
     plugins = with pkgs.vimPlugins; [
       vim-surround
