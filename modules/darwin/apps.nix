@@ -4,6 +4,7 @@
     firefox-bin-unwrapped
     colima
     docker
+    ares-cli
 
     # `just deploy nixbox <ip>` drives the NixOS host from here; NixOS ships
     # this with the system, darwin does not.
